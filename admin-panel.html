@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | SENSORIKA</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root{--navy:#060c22;--navy2:#0a1232;--teal:#00cfff;--teal2:#00b4e0;--purple:#7c3aed;--green:#00e676;--red:#ff4757;--gold:#fbbf24;--white:#fff;--muted:rgba(255,255,255,.55);--border:rgba(255,255,255,.08);--card:rgba(255,255,255,.04);--r:14px}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--navy);color:var(--white);min-height:100vh}
+    body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,207,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,207,255,.03) 1px,transparent 1px);background-size:55px 55px;pointer-events:none;z-index:0}
+
+    /* SIDEBAR */
+    .sb{position:fixed;top:0;left:0;width:240px;height:100vh;background:var(--navy2);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:200}
+    .sb-logo{padding:20px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+    .sb-logo-ic{width:36px;height:36px;background:linear-gradient(135deg,var(--purple),var(--teal2));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+    .sb-logo-tx{font-weight:900;font-size:.95rem;letter-spacing:1px;background:linear-gradient(90deg,var(--teal),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .sb-lbl{font-size:.68rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.25);padding:18px 22px 8px}
+    .sbn{display:flex;align-items:center;gap:10px;padding:11px 22px;color:var(--muted);font-size:.88rem;font-weight:600;cursor:pointer;border-left:3px solid transparent;transition:all .2s}
+    .sbn:hover{background:rgba(0,207,255,.06);color:var(--white)}
+    .sbn.active{background:rgba(0,207,255,.1);color:var(--teal);border-left-color:var(--teal)}
+    .sbn i{width:18px;text-align:center;font-size:.9rem}
+    .sb-bot{margin-top:auto;padding:16px 22px;border-top:1px solid var(--border)}
+    .adm-badge{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+    .adm-av{width:34px;height:34px;background:linear-gradient(135deg,var(--purple),var(--teal2));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:800;color:#fff}
+    .adm-name{font-size:.85rem;font-weight:700;color:var(--white)}
+    .adm-role{font-size:.72rem;color:var(--teal);font-weight:700}
+    .btn-logout{width:100%;padding:9px;background:rgba(255,71,87,.12);border:1px solid rgba(255,71,87,.25);border-radius:10px;color:var(--red);font-size:.84rem;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px}
+    .btn-logout:hover{background:rgba(255,71,87,.22)}
+
+    /* MAIN */
+    .main{margin-left:240px;min-height:100vh;padding:28px 32px;position:relative;z-index:1}
+    .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+    .pg-title{font-size:1.4rem;font-weight:900;letter-spacing:.3px}
+    .pg-title span{color:var(--teal)}
+
+    /* STAT GRID */
+    .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+    .sc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:20px;position:relative;overflow:hidden}
+    .sc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+    .sc.s1::before{background:linear-gradient(90deg,var(--teal),var(--purple))}
+    .sc.s2::before{background:linear-gradient(90deg,var(--green),var(--teal))}
+    .sc.s3::before{background:linear-gradient(90deg,var(--gold),var(--red))}
+    .sc.s4::before{background:linear-gradient(90deg,var(--purple),var(--red))}
+    .sc-ic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:12px}
+    .s1 .sc-ic{background:rgba(0,207,255,.1)}.s2 .sc-ic{background:rgba(0,230,118,.1)}.s3 .sc-ic{background:rgba(251,191,36,.1)}.s4 .sc-ic{background:rgba(124,58,237,.1)}
+    .sc-val{font-size:1.8rem;font-weight:900;line-height:1;margin-bottom:4px}
+    .s1 .sc-val{color:var(--teal)}.s2 .sc-val{color:var(--green)}.s3 .sc-val{color:var(--gold)}.s4 .sc-val{color:#a78bfa}
+    .sc-lbl{font-size:.78rem;color:var(--muted);font-weight:600}
+
+    /* PANEL */
+    .panel{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:24px}
+    .ph{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+    .pt{font-size:.95rem;font-weight:800;letter-spacing:.3px;display:flex;align-items:center;gap:8px}
+    .pt::before{content:'';width:4px;height:18px;background:linear-gradient(to bottom,var(--teal),var(--purple));border-radius:4px}
+
+    /* SEARCH */
+    .sw{position:relative;max-width:280px}
+    .sw input{background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:10px;padding:8px 14px 8px 36px;color:var(--white);font-size:.84rem;width:100%;transition:all .2s}
+    .sw input::placeholder{color:rgba(255,255,255,.3)}
+    .sw input:focus{outline:none;border-color:rgba(0,207,255,.4);background:rgba(0,207,255,.06)}
+    .sw i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.8rem}
+
+    /* TABLE */
+    .tbl{width:100%;border-collapse:collapse}
+    .tbl thead tr{background:rgba(255,255,255,.03)}
+    .tbl th{padding:12px 16px;font-size:.75rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+    .tbl td{padding:12px 16px;font-size:.85rem;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:middle}
+    .tbl tbody tr:hover{background:rgba(255,255,255,.02)}
+    .tbl tbody tr:last-child td{border-bottom:none}
+    .stimg{width:36px;height:36px;border-radius:8px;object-fit:cover;border:1px solid rgba(0,207,255,.2)}
+    .kt{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:700;background:rgba(0,207,255,.1);border:1px solid rgba(0,207,255,.2);color:var(--teal)}
+    .kt.ex{background:rgba(124,58,237,.1);border-color:rgba(124,58,237,.2);color:#a78bfa}
+    .gi{width:65px;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:8px;padding:5px 8px;color:var(--white);font-size:.85rem;text-align:center;transition:all .2s}
+    .gi:focus{outline:none;border-color:var(--teal);background:rgba(0,207,255,.08)}
+    .gb{display:inline-flex;align-items:center;justify-content:center;width:40px;height:28px;border-radius:8px;font-size:.82rem;font-weight:800}
+    .ga{background:rgba(0,230,118,.15);color:var(--green)}.gb2{background:rgba(0,207,255,.15);color:var(--teal)}.gc{background:rgba(251,191,36,.15);color:var(--gold)}.gf{background:rgba(255,71,87,.15);color:var(--red)}
+    .bsa{width:30px;height:30px;border-radius:8px;border:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:.8rem;transition:all .2s}
+    .bs{background:rgba(0,207,255,.15);color:var(--teal)}.bs:hover{background:rgba(0,207,255,.3)}
+    .bd{background:rgba(255,71,87,.12);color:var(--red)}.bd:hover{background:rgba(255,71,87,.25)}
+    .empty td{text-align:center;padding:40px;color:var(--muted)}
+    .ts{overflow-x:auto}
+
+    /* ADD FORM */
+    .frow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+    .fg label{display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+    .fg input,.fg select{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--white);font-size:.88rem;transition:all .2s}
+    .fg select option{background:var(--navy2);color:var(--white)}
+    .fg input::placeholder{color:rgba(255,255,255,.25)}
+    .fg input:focus,.fg select:focus{outline:none;border-color:rgba(0,207,255,.4);background:rgba(0,207,255,.06)}
+    .btn-add{background:linear-gradient(135deg,var(--teal2),var(--purple));border:none;border-radius:10px;padding:11px 28px;color:#fff;font-weight:700;font-size:.9rem;cursor:pointer;transition:all .2s}
+    .btn-add:hover{opacity:.9;transform:translateY(-1px)}
+    .btn-can{background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:10px;padding:10px 22px;color:var(--muted);font-weight:600;font-size:.9rem;cursor:pointer;transition:all .2s;margin-left:10px}
+    .btn-can:hover{background:rgba(255,255,255,.1);color:var(--white)}
+    .btn-new{background:linear-gradient(135deg,var(--teal2),var(--purple));border:none;border-radius:10px;padding:9px 18px;color:#fff;font-weight:700;font-size:.84rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px;box-shadow:0 0 16px rgba(0,207,255,.2)}
+    .btn-new:hover{opacity:.9;transform:translateY(-1px)}
+
+    /* TOAST */
+    .tw{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+    .tm{background:var(--navy2);border:1px solid rgba(0,207,255,.25);border-radius:12px;padding:12px 20px;font-size:.85rem;font-weight:600;color:var(--white);display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:sin .3s ease}
+    @keyframes sin{from{transform:translateX(40px);opacity:0}to{transform:translateX(0);opacity:1}}
+
+    @media(max-width:768px){.sb{transform:translateX(-100%)}.main{margin-left:0;padding:16px}.stat-grid{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+
+<div class="tw" id="tw"></div>
+
+<!-- SIDEBAR -->
+<aside class="sb">
+  <div class="sb-logo">
+    <div class="sb-logo-ic">⚙️</div>
+    <div class="sb-logo-tx">SENSORIKA</div>
+  </div>
+  <div class="sb-lbl">Boshqaruv</div>
+  <div class="sbn active" onclick="go('dash')"><i class="fas fa-chart-pie"></i> Dashboard</div>
+  <div class="sbn" onclick="go('stud')"><i class="fas fa-users"></i> O'quvchilar</div>
+  <div class="sbn" onclick="go('grad')"><i class="fas fa-star"></i> Baholar</div>
+  <div class="sbn" onclick="go('add')"><i class="fas fa-user-plus"></i> Yangi o'quvchi</div>
+  <div class="sb-lbl">Sayt</div>
+  <div class="sbn" onclick="window.open('index.html','_blank')"><i class="fas fa-globe"></i> Saytni ko'rish</div>
+  <div class="sb-bot">
+    <div class="adm-badge">
+      <div class="adm-av">A</div>
+      <div>
+        <div class="adm-name">Admin</div>
+        <div class="adm-role">Super Admin</div>
+      </div>
+    </div>
+    <button class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Chiqish</button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- DASHBOARD -->
+  <div id="p-dash">
+    <div class="topbar">
+      <div class="pg-title">Dashboard <span>/ Umumiy ko'rinish</span></div>
+    </div>
+    <div class="stat-grid" id="statGrid"></div>
+    <div class="panel">
+      <div class="ph"><div class="pt">So'nggi qo'shilgan o'quvchilar</div></div>
+      <div class="ts"><table class="tbl"><thead><tr><th>#</th><th>Rasm</th><th>F.I.O</th><th>Kurs</th><th>Guruh</th><th>Manba</th></tr></thead><tbody id="recentBody"></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- STUDENTS -->
+  <div id="p-stud" style="display:none">
+    <div class="topbar">
+      <div class="pg-title">O'quvchilar <span>/ Ro'yxat</span></div>
+      <div class="sw"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="Qidirish..." oninput="filterTbl()"></div>
+    </div>
+    <div class="panel">
+      <div class="ph">
+        <div class="pt">Barcha o'quvchilar</div>
+        <button class="btn-new" onclick="go('add')"><i class="fas fa-plus"></i> Yangi qo'shish</button>
+      </div>
+      <div class="ts"><table class="tbl"><thead><tr><th>#</th><th>Rasm</th><th>F.I.O</th><th>Kurs</th><th>Guruh</th><th>Manba</th><th>Amal</th></tr></thead><tbody id="studBody"></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- GRADES -->
+  <div id="p-grad" style="display:none">
+    <div class="topbar">
+      <div class="pg-title">Baholar <span>/ Boshqarish</span></div>
+    </div>
+    <div class="panel">
+      <div class="ph">
+        <div class="pt">O'quvchilarga baho qo'yish</div>
+        <span style="font-size:.8rem;color:var(--muted)">Baho kiritib ✔ bosing</span>
+      </div>
+      <div class="ts"><table class="tbl"><thead><tr><th>#</th><th>F.I.O</th><th>Kurs</th><th>Joriy baho</th><th>Yangi baho</th><th>Saqlash</th></tr></thead><tbody id="gradBody"></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- ADD -->
+  <div id="p-add" style="display:none">
+    <div class="topbar">
+      <div class="pg-title">Yangi o'quvchi <span>/ Qo'shish</span></div>
+    </div>
+    <div class="panel">
+      <div class="ph"><div class="pt">O'quvchi ma'lumotlari</div></div>
+      <div style="padding:22px">
+        <div class="frow">
+          <div class="fg"><label>To'liq ismi (F.I.O) *</label><input type="text" id="nFio" placeholder="KARIMOV JASUR ALISHER O'G'LI"></div>
+          <div class="fg">
+            <label>Kurs *</label>
+            <select id="nKurs">
+              <option value="">— Kursni tanlang —</option>
+              <option>Front-End dasturlash</option><option>Back-End dasturlash</option>
+              <option>Python dasturlash</option><option>Data Science</option>
+              <option>Kompyuter savodxonligi</option><option>Prompt injiniring</option>
+              <option>Frilansing</option><option>AutoCad</option>
+              <option>Social Media Marketing</option><option>3Ds-Max Grafik dizayn</option>
+            </select>
+          </div>
+        </div>
+        <div class="frow">
+          <div class="fg"><label>Guruh nomi *</label><input type="text" id="nGroup" placeholder="FRONT-END 60 -guruh bitiruvchisi"></div>
+          <div class="fg"><label>Rasm URL (ixtiyoriy)</label><input type="text" id="nRasm" placeholder="https://... yoki bo'sh qoldiring"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+          <button class="btn-add" onclick="addSt()"><i class="fas fa-user-plus me-2"></i>Qo'shish</button>
+          <button class="btn-can" onclick="go('stud')">Bekor qilish</button>
+        </div>
+        <div id="addErr" style="color:var(--red);font-size:.84rem;margin-top:10px;font-weight:600"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph">
+        <div class="pt">Admin tomonidan qo'shilgan o'quvchilar</div>
+        <span id="addedCnt" style="font-size:.8rem;color:var(--teal);font-weight:700"></span>
+      </div>
+      <div class="ts"><table class="tbl"><thead><tr><th>#</th><th>Rasm</th><th>F.I.O</th><th>Kurs</th><th>Guruh</th><th>Amal</th></tr></thead><tbody id="addedBody"></tbody></table></div>
+    </div>
+  </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="db.js"></script>
+<script>
+// ── AUTH ──
+(function(){
+  const a=sessionStorage.getItem('sensorika_auth')||localStorage.getItem('sensorika_auth');
+  const r=sessionStorage.getItem('sensorika_role')||localStorage.getItem('sensorika_role');
+  if(!a||r!=='admin') window.location.href='shaxsiy-kabinet-login.html';
+})();
+
+function logout(){
+  ['sensorika_auth','sensorika_user','sensorika_role'].forEach(k=>{
+    sessionStorage.removeItem(k);localStorage.removeItem(k);
+  });
+  window.location.href='shaxsiy-kabinet-login.html';
+}
+
+// ── STORAGE ──
+const EK='sensorika_extra_students', GK='sensorika_grades';
+const getEx=()=>JSON.parse(localStorage.getItem(EK)||'[]');
+const setEx=a=>localStorage.setItem(EK,JSON.stringify(a));
+const getGr=()=>JSON.parse(localStorage.getItem(GK)||'{}');
+const setGr=o=>localStorage.setItem(GK,JSON.stringify(o));
+const allSt=()=>[...Students,...getEx()];
+const defAv=n=>`https://ui-avatars.com/api/?name=${encodeURIComponent(n)}&background=0a1232&color=00cfff&bold=true&size=80`;
+
+// ── TOAST ──
+function toast(msg,ic='✅'){
+  const w=document.getElementById('tw');
+  const el=document.createElement('div');
+  el.className='tm'; el.innerHTML=`${ic} ${msg}`;
+  w.appendChild(el); setTimeout(()=>el.remove(),3500);
+}
+
+// ── GRADE BADGE ──
+function gb(s){
+  if(!s) return '<span style="color:var(--muted);font-size:.8rem">—</span>';
+  const n=parseInt(s);
+  if(n>=90) return `<span class="gb ga">${n}</span>`;
+  if(n>=70) return `<span class="gb gb2">${n}</span>`;
+  if(n>=50) return `<span class="gb gc">${n}</span>`;
+  return `<span class="gb gf">${n}</span>`;
+}
+
+// ── NAVIGATION ──
+const pages=['dash','stud','grad','add'];
+function go(p){
+  pages.forEach(x=>document.getElementById('p-'+x).style.display=x===p?'':'none');
+  document.querySelectorAll('.sbn').forEach((el,i)=>el.classList.toggle('active',i===pages.indexOf(p)));
+  if(p==='dash') rdash();
+  if(p==='stud') rstud();
+  if(p==='grad') rgrad();
+  if(p==='add')  radd();
+}
+
+// ── DASHBOARD ──
+function rdash(){
+  const all=allSt(), ex=getEx(), gr=getGr();
+  const kn=new Set(all.map(s=>s.kurs)).size;
+  document.getElementById('statGrid').innerHTML=`
+    <div class="sc s1"><div class="sc-ic">👥</div><div class="sc-val">${all.length}</div><div class="sc-lbl">Jami o'quvchilar</div></div>
+    <div class="sc s2"><div class="sc-ic">➕</div><div class="sc-val">${ex.length}</div><div class="sc-lbl">Admin qo'shganlari</div></div>
+    <div class="sc s3"><div class="sc-ic">⭐</div><div class="sc-val">${Object.keys(gr).length}</div><div class="sc-lbl">Baholangan</div></div>
+    <div class="sc s4"><div class="sc-ic">📚</div><div class="sc-val">${kn}</div><div class="sc-lbl">Kurslar soni</div></div>
+  `;
+  const recent=all.slice(-8).reverse();
+  document.getElementById('recentBody').innerHTML=recent.length?recent.map((s,i)=>`
+    <tr>
+      <td style="color:var(--muted)">${i+1}</td>
+      <td><img src="${s.rasm||defAv(s.fio)}" class="stimg" onerror="this.src='${defAv(s.fio)}'"></td>
+      <td style="font-weight:700">${s.fio}</td>
+      <td><span class="kt">${s.kurs}</span></td>
+      <td style="color:var(--muted);font-size:.8rem">${s.group}</td>
+      <td><span style="font-size:.75rem;color:${s._admin?'#a78bfa':'var(--teal)'}">${s._admin?'👤 Admin':'📁 DB'}</span></td>
+    </tr>`).join(''):`<tr class="empty"><td colspan="6">O'quvchilar yo'q</td></tr>`;
+}
+
+// ── STUDENTS TABLE ──
+function rstud(f=''){
+  const all=allSt();
+  const data=f?all.filter(s=>
+    s.fio.toLowerCase().includes(f.toLowerCase())||
+    s.kurs.toLowerCase().includes(f.toLowerCase())||
+    s.group.toLowerCase().includes(f.toLowerCase())):all;
+  document.getElementById('studBody').innerHTML=data.length?data.map((s,i)=>`
+    <tr>
+      <td style="color:var(--muted)">${i+1}</td>
+      <td><img src="${s.rasm||defAv(s.fio)}" class="stimg" onerror="this.src='${defAv(s.fio)}'"></td>
+      <td style="font-weight:700;min-width:200px">${s.fio}</td>
+      <td><span class="kt${s._admin?' ex':''}">${s.kurs}</span></td>
+      <td style="color:var(--muted);font-size:.8rem;min-width:160px">${s.group}</td>
+      <td><span style="font-size:.75rem;color:${s._admin?'#a78bfa':'var(--teal)'}">${s._admin?'👤 Admin':'📁 DB'}</span></td>
+      <td>${s._admin?`<button class="bsa bd" onclick="delSt('${s.id}')"><i class="fas fa-trash"></i></button>`:'<span style="font-size:.75rem;color:var(--muted)">—</span>'}</td>
+    </tr>`).join(''):`<tr class="empty"><td colspan="7">O'quvchilar topilmadi</td></tr>`;
+}
+function filterTbl(){rstud(document.getElementById('searchInput').value)}
+
+// ── GRADES TABLE ──
+function rgrad(){
+  const all=allSt(), gr=getGr();
+  document.getElementById('gradBody').innerHTML=all.map((s,i)=>`
+    <tr>
+      <td style="color:var(--muted)">${i+1}</td>
+      <td style="font-weight:700;min-width:200px">${s.fio}</td>
+      <td><span class="kt">${s.kurs}</span></td>
+      <td>${gb(gr[s.id])}</td>
+      <td><input type="number" class="gi" id="gi-${s.id}" value="${gr[s.id]||''}" min="0" max="100" placeholder="0-100"></td>
+      <td><button class="bsa bs" onclick="saveGr('${s.id}')"><i class="fas fa-check"></i></button></td>
+    </tr>`).join('');
+}
+function saveGr(id){
+  const v=document.getElementById('gi-'+id).value.trim();
+  if(v===''||isNaN(v)||v<0||v>100){toast('0 dan 100 gacha son kiriting!','⚠️');return;}
+  const gr=getGr(); gr[id]=parseInt(v); setGr(gr);
+  rgrad(); toast('Baho saqlandi!');
+}
+
+// ── ADD STUDENT ──
+function addSt(){
+  const fio=document.getElementById('nFio').value.trim().toUpperCase();
+  const kurs=document.getElementById('nKurs').value;
+  const group=document.getElementById('nGroup').value.trim();
+  const rasm=document.getElementById('nRasm').value.trim();
+  const err=document.getElementById('addErr');
+  if(!fio){err.textContent='⚠️ F.I.O ni kiriting!';return;}
+  if(!kurs){err.textContent='⚠️ Kursni tanlang!';return;}
+  if(!group){err.textContent='⚠️ Guruh nomini kiriting!';return;}
+  err.textContent='';
+  const ex=getEx();
+  ex.push({id:'ex_'+Date.now(),fio,kurs,rasm:rasm||defAv(fio),group,_admin:true});
+  setEx(ex);
+  document.getElementById('nFio').value='';
+  document.getElementById('nKurs').value='';
+  document.getElementById('nGroup').value='';
+  document.getElementById('nRasm').value='';
+  toast(`${fio} qo'shildi! 🎉`);
+  radd();
+}
+
+// ── DELETE STUDENT ──
+function delSt(id){
+  if(!confirm("Bu o'quvchini o'chirishni tasdiqlaysizmi?")) return;
+  setEx(getEx().filter(s=>s.id!==id));
+  const gr=getGr(); delete gr[id]; setGr(gr);
+  rstud(); radd(); rdash();
+  toast("O'quvchi o'chirildi","🗑️");
+}
+
+// ── ADDED TABLE ──
+function radd(){
+  const ex=getEx();
+  document.getElementById('addedCnt').textContent=`${ex.length} ta o'quvchi`;
+  document.getElementById('addedBody').innerHTML=ex.length?ex.map((s,i)=>`
+    <tr>
+      <td style="color:var(--muted)">${i+1}</td>
+      <td><img src="${s.rasm||defAv(s.fio)}" class="stimg" onerror="this.src='${defAv(s.fio)}'"></td>
+      <td style="font-weight:700">${s.fio}</td>
+      <td><span class="kt ex">${s.kurs}</span></td>
+      <td style="color:var(--muted);font-size:.8rem">${s.group}</td>
+      <td><button class="bsa bd" onclick="delSt('${s.id}')"><i class="fas fa-trash"></i></button></td>
+    </tr>`).join(''):`<tr class="empty"><td colspan="6">Hali yangi o'quvchi qo'shilmagan</td></tr>`;
+}
+
+// ── INIT ──
+rdash();
+</script>
+</body>
+</html>

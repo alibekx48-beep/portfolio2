@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alibek Xudoyqulov | Frontend Developer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Orbitron:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-follower"></div>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress"></div>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loading-screen">
+        <div class="loader-container">
+            <div class="loader"></div>
+            <div class="loader-text">LOADING</div>
+            <div class="loader-percentage">0%</div>
+        </div>
+    </div>
+
+    <!-- Background Canvas -->
+    <canvas id="bg-canvas" class="bg-canvas"></canvas>
+
+    <!-- Scroll To Top -->
+    <div class="scroll-to-top" id="scroll-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">
+                XA<span class="logo-dot"></span>
+            </a>
+            <div class="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="#hero" class="nav-link active">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#experience" class="nav-link">Experience</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#projects" class="nav-link">Projects</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+            <div class="mobile-toggle">
+                <span class="toggle-line"></span>
+                <span class="toggle-line"></span>
+                <span class="toggle-line"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-effects">
+            <div class="hero-glow hero-glow-1"></div>
+            <div class="hero-glow hero-glow-2"></div>
+            <div class="hero-grid"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text-wrapper">
+                    <div class="hero-greeting">Hello, I'm</div>
+                    <h1 class="hero-title">
+                        <span class="title-accent">Alibek Xudoyqulov</span>
+                    </h1>
+                    <h2 class="hero-subtitle">
+                        I'm a <span id="typing-text"></span><span class="cursor-blink">|</span>
+                    </h2>
+                    <p class="hero-description">
+                        Creating modern, responsive, and user-friendly web experiences with clean code and creative design. Passionate about building beautiful digital solutions.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-glow">
+                            <i class="fas fa-rocket"></i> View Projects
+                        </a>
+                        <a href="#contact" class="btn btn-outline">
+                            <i class="fas fa-envelope"></i> Get In Touch
+                        </a>
+                    </div>
+                    <div class="hero-socials">
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-telegram-plane"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-avatar-container">
+                        <div class="hero-avatar">
+                            <img src="./photo_2025-12-26_18-48-15.jpg" alt="Alibek Xudoyqulov" class="avatar-photo">
+                        </div>
+                        <div class="avatar-ring avatar-ring-1"></div>
+                        <div class="avatar-ring avatar-ring-2"></div>
+                        <div class="avatar-ring avatar-ring-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span class="scroll-text">Scroll to explore</span>
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-header reveal-on-scroll">
+                <span class="section-tag">About Me</span>
+                <h2 class="section-title">Who I Am</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="about-content">
+                <div class="about-visual reveal-on-scroll">
+                    <div class="about-image-wrapper">
+                        <div class="image-frame">
+                            <div class="about-image-placeholder">
+                                <i class="fas fa-code"></i>
+                            </div>
+                        </div>
+                        <div class="image-decoration"></div>
+                    </div>
+                    <div class="about-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-number" data-target="2">0</span>
+                                <span class="stat-label">Years Experience</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-project-diagram"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-number" data-target="50">0</span>
+                                <span class="stat-label">Projects Delivered</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-smile"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-number" data-target="30">0</span>
+                                <span class="stat-label">Happy Clients</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-number" data-target="5">0</span>
+                                <span class="stat-label">Awards Won</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-text reveal-on-scroll">
+                    <h3 class="about-heading">Passionate About Creating Digital Excellence</h3>
+                    <p class="about-description">
+                        I'm a 16-year-old frontend developer with a passion for building modern, responsive web applications. I specialize in HTML, CSS, and JavaScript, creating clean and efficient code that brings designs to life.
+                    </p>
+                    <p class="about-description">
+                        Despite my young age, I'm dedicated to continuous learning and improving my skills. I focus on creating user-friendly interfaces and ensuring every project meets high standards of quality.
+                    </p>
+                    <div class="about-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Name</span>
+                            <span class="detail-value">Alibek Xudoyqulov</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Age</span>
+                            <span class="detail-value">16 Years</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Location</span>
+                            <span class="detail-value">Navoiy, Uzbekistan</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Email</span>
+                            <span class="detail-value">alibekx48@gmail.com</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Phone</span>
+                            <span class="detail-value">+998 93 267 97 06</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Availability</span>
+                            <span class="detail-value availability-open">Open for Projects</span>
+                        </div>
+                    </div>
+                    <div class="about-actions">
+                        <a href="#contact" class="btn btn-glow">
+                            <i class="fas fa-handshake"></i> Let's Work Together
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section experience" id="experience">
+        <div class="container">
+            <div class="section-header reveal-on-scroll">
+                <span class="section-tag">My Journey</span>
+                <h2 class="section-title">Experience & Education</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="timeline-container">
+                <div class="timeline-track">
+                    <div class="timeline-line"></div>
+                    
+                    <div class="timeline-item timeline-left reveal-on-scroll">
+                        <div class="timeline-content">
+                            <div class="timeline-dot"></div>
+                            <span class="timeline-date">2024 - Present</span>
+                            <h3 class="timeline-title">Frontend Developer</h3>
+                            <p class="timeline-company">Freelance</p>
+                            <p class="timeline-description">
+                                Building responsive websites and web applications using HTML, CSS, and JavaScript. Working on various projects for clients.
+                            </p>
+                            <div class="timeline-tags">
+                                <span class="tag">HTML5</span>
+                                <span class="tag">CSS3</span>
+                                <span class="tag">JavaScript</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item timeline-right reveal-on-scroll">
+                        <div class="timeline-content education">
+                            <div class="timeline-dot"></div>
+                            <span class="timeline-date">2023 - 2024</span>
+                            <h3 class="timeline-title">Web Development Course</h3>
+                            <p class="timeline-company">Online Learning</p>
+                            <p class="timeline-description">
+                                Completed intensive courses in web development, focusing on frontend technologies and modern web standards.
+                            </p>
+                            <div class="timeline-tags">
+                                <span class="tag">Responsive Design</span>
+                                <span class="tag">Web Standards</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills">
+        <div class="container">
+            <div class="section-header reveal-on-scroll">
+                <span class="section-tag">Expertise</span>
+                <h2 class="section-title">Skills & Technologies</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="skills-wrapper">
+                <div class="skills-category reveal-on-scroll">
+                    <h3 class="category-title"><i class="fas fa-code"></i> Technical Skills</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item" data-progress="85">
+                            <div class="skill-header">
+                                <span class="skill-name">HTML5 / CSS3</span>
+                                <span class="skill-percent">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-progress="80">
+                            <div class="skill-header">
+                                <span class="skill-name">JavaScript</span>
+                                <span class="skill-percent">80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-progress="75">
+                            <div class="skill-header">
+                                <span class="skill-name">Responsive Design</span>
+                                <span class="skill-percent">75%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-progress="70">
+                            <div class="skill-header">
+                                <span class="skill-name">Git / GitHub</span>
+                                <span class="skill-percent">70%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skills-category reveal-on-scroll">
+                    <h3 class="category-title"><i class="fas fa-tools"></i> Tools & Technologies</h3>
+                    <div class="tools-grid">
+                        <div class="tool-item">
+                            <i class="fab fa-html5"></i>
+                            <span>HTML5</span>
+                        </div>
+                        <div class="tool-item">
+                            <i class="fab fa-css3-alt"></i>
+                            <span>CSS3</span>
+                        </div>
+                        <div class="tool-item">
+                            <i class="fab fa-js"></i>
+                            <span>JavaScript</span>
+                        </div>
+                        <div class="tool-item">
+                            <i class="fab fa-git-alt"></i>
+                            <span>Git</span>
+                        </div>
+                        <div class="tool-item">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub</span>
+                        </div>
+                        <div class="tool-item">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>Responsive</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+        <div class="container">
+            <div class="section-header reveal-on-scroll">
+                <span class="section-tag">Portfolio</span>
+                <h2 class="section-title">Featured Projects</h2>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="projects-controls reveal-on-scroll">
+                <div class="projects-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="web-app">Web Apps</button>
+                    <button class="filter-btn" data-filter="ui-ux">UI/UX</button>
+                </div>
+                <div class="projects-sort">
+                    <span>Sort by:</span>
+                    <select id="sort-select">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="name">Name A-Z</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="projects-grid" id="projects-grid">
+                
+                <!-- LOYIHA 1: NEXUS ANALYTICS (Mavjud) -->
+                <div class="project-card reveal-on-scroll" data-category="web-app" data-name="Nexus Analytics" data-date="2024">
+                    <div class="project-image">
+                        <div class="project-placeholder project-placeholder-1">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <div class="overlay-content">
+                                <h3>Nexus Analytics</h3>
+                                <button class="btn-preview"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-category">Web Application</span>
+                        <h3 class="project-title">Nexus Analytics</h3>
+                        <p class="project-desc">Comprehensive analytics platform with real-time data visualization and AI-powered insights.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">D3.js</span>
+                            <span class="tech-tag">TypeScript</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                            <a href="#" class="project-link"><i class="fab fa-github"></i> Code</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LOYIHA 2: FITTRACK PRO (Mavjud) -->
+                <div class="project-card reveal-on-scroll" data-category="web-app" data-name="FitTrack Pro" data-date="2023">
+                    <div class="project-image">
+                        <div class="project-placeholder project-placeholder-2">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <div class="overlay-content">
+                                <h3>FitTrack Pro</h3>
+                                <button class="btn-preview"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-category">Mobile App</span>
+                        <h3 class="project-title">FitTrack Pro</h3>
+                        <p class="project-desc">Cross-platform fitness application with workout logging and personalized coaching.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React Native</span>
+                            <span class="tech-tag">Firebase</span>
+                            <span class="tech-tag">Redux</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                            <a href="#" class="project-link"><i class="fab fa-github"></i> Code</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- YANGI LOYIHALAR SHU YERDAN BOSHLANADI    -->
+                <!-- ========================================== -->
+
+                <!-- LOYIHA 3: PERSONAL PORTFOLIO (Yangi) -->
+                <div class="project-card reveal-on-scroll" data-category="web-app" data-name="Personal Portfolio" data-date="2024">
+                    <div class="project-image">
+                        <div class="project-placeholder project-placeholder-3">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <div class="overlay-content">
+                                <h3>Personal Portfolio</h3>
+                                <button class="btn-preview"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-category">Web Application</span>
+                        <h3 class="project-title">Personal Portfolio</h3>
+                        <p class="project-desc">Modern responsive portfolio website built with HTML, CSS, and JavaScript showcasing my work.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JS</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                            <a href="#" class="project-link"><i class="fab fa-github"></i> Code</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LOYIHA 4: E-COMMERCE SITE (Yangi) -->
+                <div class="project-card reveal-on-scroll" data-category="web-app" data-name="E-Commerce Site" data-date="2024">
+                    <div class="project-image">
+                        <div class="project-placeholder project-placeholder-4">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <div class="overlay-content">
+                                <h3>E-Commerce Site</h3>
+                                <button class="btn-preview"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-category">Web Application</span>
+                        <h3 class="project-title">E-Commerce Site</h3>
+                        <p class="project-desc">Online shopping platform with cart functionality and payment integration.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JS</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                            <a href="#" class="project-link"><i class="fab fa-github"></i> Code</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LOYIHA 5: WEBSITE DESIGN (Yangi) -->
+                <div class="project-card reveal-on-scroll" data-category="ui-ux" data-name="Website Design" data-date="2024">
+                    <div class="project-image">
+                        <div class="project-placeholder project-placeholder-5">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <div class="overlay-content">
+                                <h3>Website Design</h3>
+                                <button class="btn-preview"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-category">UI/UX Design</span>
+                        <h3 class="project-title">Website Design</h3>
+                        <p class="project-desc">Modern website design with focus on user experience and modern aesthetics.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Design</span>
+                            <span class="tech-tag">UI/UX</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Preview</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mavjud boshqa loyihalar (Stellar, EcomVerse va h.k.) shu yerda qoladi -->
+                <!-- Kod uzunligini qisqartirish uchun ularni olib tashladim, lekin siz o'z faylingizda ularni saqlab qoling -->
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-header reveal-on-scroll">
+                <span class="section-tag">Get In Touch</span>
+                <h2 class="section-title">Let's Connect</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="contact-wrapper">
+                <div class="contact-info reveal-on-scroll">
+                    <h3 class="contact-title">Let's Build Something Amazing Together</h3>
+                    <p class="contact-text">
+                        I'm always interested in hearing about new projects and opportunities. Whether you have a question or just want to say hi, feel free to reach out!
+                    </p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                            <div class="contact-data">
+                                <h4>Email</h4>
+                                <p>alibekx48@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                            <div class="contact-data">
+                                <h4>Phone</h4>
+                                <p>+998 93 267 97 06</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div class="contact-data">
+                                <h4>Location</h4>
+                                <p>Navoiy, Uzbekistan</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-socials">
+                        <a href="#" class="social-btn"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-btn"><i class="fab fa-telegram-plane"></i></a>
+                        <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <form class="contact-form reveal-on-scroll" id="contact-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-input" id="name" name="name" placeholder="John Doe">
+                            <span class="form-error" id="name-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-input" id="email" name="email" placeholder="john@example.com">
+                            <span class="form-error" id="email-error"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Subject</label>
+                        <input type="text" class="form-input" id="subject" name="subject" placeholder="Project Inquiry">
+                        <span class="form-error" id="subject-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Your Message</label>
+                        <textarea class="form-input form-textarea" id="message" name="message" placeholder="Tell me about your project..."></textarea>
+                        <span class="form-error" id="message-error"></span>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-glow" id="submit-btn">
+                            <span class="btn-text">Send Message</span>
+                            <span class="btn-loading"><i class="fas fa-spinner fa-spin"></i> Sending...</span>
+                        </button>
+                    </div>
+                    <div class="form-status" id="form-status"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#hero" class="footer-logo">XA</a>
+                    <p class="footer-tagline">
+                        Creating digital experiences that inspire and perform. Let's build something amazing together.
+                    </p>
+                </div>
+                <div class="footer-nav">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="#about">About</a>
+                        <a href="#experience">Experience</a>
+                        <a href="#projects">Projects</a>
+                        <a href="#contact">Contact</a>
+                    </div>
+                </div>
+                <div class="footer-services">
+                    <h4 class="footer-heading">Services</h4>
+                    <div class="footer-links">
+                        <a href="#">Web Development</a>
+                        <a href="#">UI/UX Design</a>
+                        <a href="#">Responsive Design</a>
+                        <a href="#">Consulting</a>
+                    </div>
+                </div>
+                <div class="footer-newsletter">
+                    <h4 class="footer-heading">Stay Updated</h4>
+                    <p class="footer-newsletter-text">Subscribe to get my latest projects and updates.</p>
+                    <form class="newsletter-form" id="newsletter-form">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">© 2024 Alibek Xudoyqulov. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Modal -->
+    <div class="modal" id="project-modal" aria-hidden="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <h2 class="modal-title">Project Title</h2>
+                <span class="modal-category">Category</span>
+            </div>
+            <div class="modal-slider">
+                <button class="slider-prev"><i class="fas fa-chevron-left"></i></button>
+                <div class="slider-track">
+                    <div class="slide active"><i class="fas fa-desktop"></i></div>
+                    <div class="slide"><i class="fas fa-tablet-alt"></i></div>
+                    <div class="slide"><i class="fas fa-mobile-alt"></i></div>
+                </div>
+                <button class="slider-next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-description">Project description goes here.</p>
+                <div class="modal-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Year:</span>
+                        <span class="meta-value">2024</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Client:</span>
+                        <span class="meta-value">Client Name</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Live:</span>
+                        <a href="#" class="meta-value modal-live-url">View Live</a>
+                    </div>
+                </div>
+                <div class="tech-tags"></div>
+            </div>
+            <div class="modal-footer">
+                <a href="#" class="btn btn-glow modal-live-btn"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                <a href="#" class="btn btn-outline modal-code-btn"><i class="fab fa-github"></i> View Code</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
